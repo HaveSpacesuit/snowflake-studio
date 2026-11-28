@@ -92,6 +92,7 @@ export default function HelpModal({ open, onClose }) {
             <ul>
               <li><strong>Save to collection</strong> stores the current design in this browser's local storage. The in-progress Studio design is also restored when you return to the app.</li>
               <li>Open <strong>Collection</strong> to edit, share, delete, or print a saved design. Editing replaces the current Studio design only after confirmation.</li>
+              <li>Your collection starts with a few <strong>starter snowflakes</strong> for inspiration. Print one to cut out, edit it to make it your own, or delete it like any other design.</li>
               <li><strong>Share</strong> downloads a portable <code>.snowflake.json</code> file. On another device, open Collection, choose <strong>Import</strong>, and select that file.</li>
               <li>The collection keeps up to <strong>120 designs</strong>; saving a new design adds it to the front and removes the oldest design when the limit is exceeded.</li>
               <li><strong>Print instructions</strong> opens the browser print dialog. <strong>Save instructions</strong> downloads a PDF. Both are enabled only for six-sided snowflakes and support Letter or A4 paper in Options.</li>

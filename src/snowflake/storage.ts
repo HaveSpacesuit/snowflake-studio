@@ -1,6 +1,7 @@
 // localStorage persistence for both the saved collection and the in-progress
 // "active" Studio snowflake. Every read is defensive: corrupt or missing data
-// resolves to sensible empty values rather than throwing.
+// resolves to sensible empty values rather than throwing (except a never-
+// written collection, which is seeded with starter snowflakes).
 
 import {
   ACTIVE_STUDIO_STORAGE_KEY,
@@ -9,6 +10,7 @@ import {
   STORAGE_SCHEMA_VERSION
 } from "../constants.ts";
 import { cloneGeom, normalizeGeom } from "../geometry/polygon.ts";
+import { buildDefaultCollectionItems } from "./defaultCollection.ts";
 import { normalizeSnowflakeOptions } from "./options.ts";
 import { computeSnowflakeSignature, getBasePaperSignature } from "./signature.ts";
 
@@ -48,9 +50,15 @@ function normalizeCollectionItem(item) {
   };
 }
 
+/**
+ * Read the saved collection. A visitor whose collection has never been
+ * written (first visit) is seeded with the starter snowflakes; once the key
+ * exists, even as an empty list, they are never re-added.
+ */
 export function loadCollectionItems() {
   try {
     const raw = window.localStorage.getItem(COLLECTION_STORAGE_KEY);
+    if (raw === null) return seedDefaultCollection();
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
@@ -58,6 +66,12 @@ export function loadCollectionItems() {
   } catch (_) {
     return [];
   }
+}
+
+function seedDefaultCollection() {
+  const items = buildDefaultCollectionItems();
+  saveCollectionItems(items);
+  return items;
 }
 
 export function saveCollectionItems(items) {

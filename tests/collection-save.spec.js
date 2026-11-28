@@ -4,6 +4,8 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 
   test(`saved design stays saved after refresh at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/index.html");
+    // Start from an empty (already-seeded) collection so only this test's saves are present.
+    await page.evaluate(() => localStorage.setItem("snowflakeStudio.collection.v1", "[]"));
 
     const saveButton = page.locator("#saveToCollectionBtn");
     const randomCutButton = page.locator("#randomCutBtn");

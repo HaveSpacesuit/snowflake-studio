@@ -38,7 +38,8 @@ Record the browser/OS, viewport, test data, and result for every failed item.
 - [ ] Use browser Back and Forward between Studio and Collection and verify
   each page initializes correctly.
 - [ ] Reload Studio with a pristine design and verify it remains pristine.
-- [ ] Reload Collection when empty and verify the empty-state message is shown.
+- [ ] Reload Collection after Clear all and verify the empty-state message is
+  shown (starter snowflakes are not re-added).
 - [ ] Open each page directly by URL, including a trailing-slash Collection
   route when deployed.
 - [ ] Use browser zoom at 80%, 100%, 125%, 200%, and the highest practical
@@ -333,6 +334,17 @@ result.
 
 ## 13. Collection page
 
+- [ ] With cleared site data, open Collection and verify the starter
+  snowflakes appear with varied shapes and colors, all six-sided.
+- [ ] Print instructions for each starter and verify the print sheet shows its
+  wedge cut lines and preview, and that every cut line starts from a fold or
+  the outer edge of the wedge (no enclosed holes).
+- [ ] With cleared site data, save a design from Studio first and verify it
+  appears ahead of the starter snowflakes.
+- [ ] Edit a starter and verify it opens in Studio unchanged with Save to
+  collection disabled; Share, Print, and Delete it like any other item.
+- [ ] Delete a starter or Clear all, reload, and verify starters are not
+  re-added.
 - [ ] Verify the empty state, disabled Clear all button, and Import control.
 - [ ] Verify each saved tile displays a preview and Edit, Share, Delete, and
   More actions.

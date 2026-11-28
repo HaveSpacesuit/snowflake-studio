@@ -1,7 +1,15 @@
 import { buildUnfoldedOutlinePaths } from "../geometry/outline.ts";
 import { getGeomBounds, multiPolygonToPath } from "../geometry/polygon.ts";
+import { buildUnfoldedGeom } from "../geometry/unfold.ts";
 import { normalizeSnowflakeOptions } from "../snowflake/options.ts";
 import { PRINT_CONFIG } from "./config.ts";
+
+/** Build the collection/print preview SVG directly from a folded paper wedge. */
+export function buildPreviewSvgFromPaperGeom(paperGeom, options) {
+  const normalizedOptions = normalizeSnowflakeOptions(options);
+  const unfoldedGeom = buildUnfoldedGeom(paperGeom, normalizedOptions.sideCount, [], () => {});
+  return buildPrintPreviewSvgString(unfoldedGeom, normalizedOptions, Math.PI / 6);
+}
 
 /**
  * Build a tightly framed SVG for the printed snowflake preview. The Studio's

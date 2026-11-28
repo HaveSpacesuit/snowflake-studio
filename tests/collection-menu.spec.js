@@ -2,6 +2,8 @@ import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/index.html");
+  // Skip the starter snowflakes so the Collection holds exactly one tile.
+  await page.evaluate(() => localStorage.setItem("snowflakeStudio.collection.v1", "[]"));
   await page.locator("#randomCutBtn").click();
   await page.locator("#saveToCollectionBtn").click();
   await expect(page.locator("#saveToCollectionBtn")).toBeDisabled();

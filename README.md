@@ -20,7 +20,8 @@ and the in-progress editor are stored in the browser's local storage.
   out to the paper's outer edge after cuts trim it away, so a printed and
   unfolded snowflake uses as much of the paper as possible.
 - A local Collection page for reopening, deleting, sharing, importing, and
-  printing saved designs.
+  printing saved designs, pre-filled with a few starter snowflakes on a first
+  visit for inspiration.
 - Printable cutting instructions for six-sided snowflakes, either through the
   browser print dialog or as a PDF download.
 
@@ -92,6 +93,17 @@ Loading a collection item replaces in-progress Studio work only after
 confirmation. **Clear all** removes every saved collection item after
 confirmation.
 
+A browser's first visit starts the collection with a set of six-sided starter
+snowflakes (defined in `src/snowflake/defaultSnowflakes.json`) for creative
+inspiration. They behave like any other saved design and can be edited,
+shared, printed, or deleted. Starters are added only while the collection has
+never been stored in that browser, so deleting them or using **Clear all**
+removes them permanently. To add a starter, share a six-sided design (so its
+instructions stay printable) and copy its `paperGeom` and `options` into that
+file with a unique `default-*` id. Every starter cut must start from a fold or
+the outer edge of the folded paper, so it can be cut with scissors without
+piercing the paper; the folded `paperGeom` must therefore contain no holes.
+
 The active Studio design is persisted separately so a browser refresh or
 return to Studio can restore work in progress. Starting a new snowflake clears
 the cuts and history but keeps non-default snowflake options in the active
@@ -109,8 +121,8 @@ designs.
 - `src/geometry/` — polygon normalization, cut validation, unfolding, expanding
   a trimmed design to fill the paper, view transforms, and random-cut
   generation.
-- `src/snowflake/` — option normalization, local persistence, signatures, and
-  portable share-file parsing.
+- `src/snowflake/` — option normalization, local persistence, starter
+  collection designs, signatures, and portable share-file parsing.
 - `src/print/` — print preview generation and PDF export.
 - `tests/` — Playwright end-to-end tests.
 

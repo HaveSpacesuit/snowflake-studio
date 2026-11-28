@@ -5,8 +5,7 @@
 
 import { SHARE_FILE_SCHEMA_VERSION, SHARE_FILE_TYPE } from "../constants.ts";
 import { cloneGeom } from "../geometry/polygon.ts";
-import { buildUnfoldedGeom } from "../geometry/unfold.ts";
-import { buildPrintPreviewSvgString } from "../print/previewSvg.ts";
+import { buildPreviewSvgFromPaperGeom } from "../print/previewSvg.ts";
 import { normalizeSnowflakeOptions } from "./options.ts";
 import { normalizeStoredGeom } from "./storage.ts";
 
@@ -69,12 +68,6 @@ export function parseSnowflakeShareFileText(text) {
   const options = normalizeSnowflakeOptions(parsed.options);
   const previewSvg = typeof parsed.previewSvg === "string" && parsed.previewSvg.trim()
     ? parsed.previewSvg
-    : regeneratePreviewSvg(paperGeom, options);
+    : buildPreviewSvgFromPaperGeom(paperGeom, options);
   return { paperGeom, options, previewSvg };
-}
-
-/** Rebuild a preview SVG for share files that omit or lose their stored preview. */
-function regeneratePreviewSvg(paperGeom, options) {
-  const unfoldedGeom = buildUnfoldedGeom(paperGeom, options.sideCount, [], () => {});
-  return buildPrintPreviewSvgString(unfoldedGeom, options, Math.PI / 6);
 }
