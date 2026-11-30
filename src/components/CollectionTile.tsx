@@ -19,25 +19,12 @@ export default function CollectionTile({ item, onEdit, onShare, onDelete, onPrin
   const compact = useToolbarOverflow(actionsRef, [editBtnRef, shareBtnRef, deleteBtnRef, moreBtnRef]);
 
   // Print/Save instructions always live in the "More" menu; Share/Delete join
-  // them (above a divider) only once the toolbar is too narrow to show every button.
+  // them below a divider only once the toolbar is too narrow to show every button.
   const menuItems = [
-    ...(compact
-      ? [
-          {
-            key: "share",
-            label: "Share",
-            disabled: !hasEditableGeom,
-            title: hasEditableGeom ? "Save this snowflake as a file to share" : "This saved snowflake cannot be shared",
-            onClick: () => onShare(item)
-          },
-          { key: "delete", label: "Delete", onClick: () => onDelete(item) }
-        ]
-      : []),
     {
       key: "print",
       label: "Print instructions",
       disabled: !canPrint,
-      dividerBefore: compact,
       title: canPrint ? "Print cutting instructions for this snowflake" : "Printing instructions is available for six-sided snowflakes only.",
       onClick: () => onPrint(item)
     },
@@ -48,7 +35,20 @@ export default function CollectionTile({ item, onEdit, onShare, onDelete, onPrin
       busy: isSavingInstructions,
       title: canPrint ? "Save this snowflake's instructions as a PDF" : "Saving instructions is available for six-sided snowflakes only.",
       onClick: () => onSaveInstructions(item)
-    }
+    },
+    ...(compact
+      ? [
+          {
+            key: "share",
+            label: "Share",
+            dividerBefore: true,
+            disabled: !hasEditableGeom,
+            title: hasEditableGeom ? "Save this snowflake as a file to share" : "This saved snowflake cannot be shared",
+            onClick: () => onShare(item)
+          },
+          { key: "delete", label: "Delete", onClick: () => onDelete(item) }
+        ]
+      : [])
   ];
 
   return (

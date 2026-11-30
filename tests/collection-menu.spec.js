@@ -47,6 +47,23 @@ for (const width of [320, 390, 768, 1200]) {
   });
 }
 
+test("Collection More menu prioritizes instructions before compact actions", async ({ page }) => {
+  await page.setViewportSize({ width: 200, height: 568 });
+  await page.goto("/collection.html");
+  await page.getByRole("button", { name: "More", exact: true }).click();
+  const menu = page.getByRole("menu");
+  await expect(menu.locator('[role="menuitem"], [role="separator"]')).toHaveText([
+    "Print instructions", "Save instructions", "", "Share", "Delete"
+  ]);
+  await expect(menu.getByRole("separator")).toHaveCount(1);
+
+  await page.setViewportSize({ width: 390, height: 568 });
+  await expect(page.locator(".collectionShareBtn")).toBeVisible();
+  await expect(menu.locator('[role="menuitem"], [role="separator"]')).toHaveText([
+    "Print instructions", "Save instructions"
+  ]);
+});
+
 test("Escape cancels a compact tile's Delete confirmation and restores More focus", async ({ page }) => {
   await page.setViewportSize({ width: 200, height: 568 });
   await page.goto("/collection.html");
