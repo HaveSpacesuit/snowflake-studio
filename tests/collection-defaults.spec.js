@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const COLLECTION_KEY = "snowflakeStudio.collection.v1";
-const STARTER_COUNT = 7;
+const STARTER_COUNT = 10;
 
 const readCollection = (page) =>
   page.evaluate((key) => JSON.parse(localStorage.getItem(key)), COLLECTION_KEY);

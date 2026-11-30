@@ -95,14 +95,16 @@ confirmation.
 
 A browser's first visit starts the collection with a set of six-sided starter
 snowflakes (defined in `src/snowflake/defaultSnowflakes.json`) for creative
-inspiration. They behave like any other saved design and can be edited,
+inspiration. They are traced from real paper snowflakes and use the default
+display options. They behave like any other saved design and can be edited,
 shared, printed, or deleted. Starters are added only while the collection has
 never been stored in that browser, so deleting them or using **Clear all**
 removes them permanently. To add a starter, share a six-sided design (so its
-instructions stay printable) and copy its `paperGeom` and `options` into that
-file with a unique `default-*` id. Every starter cut must start from a fold or
-the outer edge of the folded paper, so it can be cut with scissors without
-piercing the paper; the folded `paperGeom` must therefore contain no holes.
+instructions stay printable) and copy its `paperGeom` into that file with a
+unique `default-*` id; starter `options` are not stored. Every starter cut must
+start from a fold or the outer edge of the folded paper, so it can be cut with
+scissors without piercing the paper; the folded `paperGeom` must therefore
+contain no holes.
 
 The active Studio design is persisted separately so a browser refresh or
 return to Studio can restore work in progress. Starting a new snowflake clears

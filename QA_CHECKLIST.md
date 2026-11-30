@@ -334,8 +334,9 @@ result.
 
 ## 13. Collection page
 
-- [ ] With cleared site data, open Collection and verify the starter
-  snowflakes appear with varied shapes and colors, all six-sided.
+- [ ] With cleared site data, open Collection and verify the ten starter
+  snowflakes appear with varied shapes, all six-sided and in the default
+  colors.
 - [ ] Print instructions for each starter and verify the print sheet shows its
   wedge cut lines and preview, and that every cut line starts from a fold or
   the outer edge of the wedge (no enclosed holes).
