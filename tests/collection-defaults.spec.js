@@ -36,7 +36,8 @@ test("every starter can print cutting instructions", async ({ page }) => {
     window.print = () => {
       window.__printedSheets.push({
         wedge: document.querySelectorAll(".printSheet .printWedgeCutLine").length,
-        preview: Boolean(document.querySelector(".printSheet .printPreviewSvg svg"))
+        preview: Boolean(document.querySelector(".printSheet .printPreviewSvg svg")),
+        footerTop: getComputedStyle(document.querySelector(".printSheet .printFooter")).top
       });
     };
   });
@@ -51,6 +52,7 @@ test("every starter can print cutting instructions", async ({ page }) => {
   for (const sheet of await page.evaluate(() => window.__printedSheets)) {
     expect(sheet.wedge).toBeGreaterThan(0);
     expect(sheet.preview).toBe(true);
+    expect(Number.parseFloat(sheet.footerTop)).toBeCloseTo(-18.9, 0);
   }
 });
 

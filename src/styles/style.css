@@ -99,30 +99,6 @@ h1 {
   border-radius: var(--button-corner-radius);
 }
 
-.subtitleActions {
-  display: flex;
-  gap: 0;
-  flex: 0 0 auto;
-}
-
-.subtitleActions > button + button {
-  margin-left: -1px;
-}
-
-.subtitleActions > .helpButton {
-  border-radius: 0;
-}
-
-.subtitleActions > .helpButton:first-child {
-  border-top-left-radius: var(--button-corner-radius);
-  border-bottom-left-radius: var(--button-corner-radius);
-}
-
-.subtitleActions > .helpButton:last-child {
-  border-top-right-radius: var(--button-corner-radius);
-  border-bottom-right-radius: var(--button-corner-radius);
-}
-
 .subtitleSpacer {
   visibility: hidden;
   pointer-events: none;
@@ -251,38 +227,11 @@ button:disabled {
   justify-content: flex-start;
 }
 
-.toolbarMoreMenu {
-  position: fixed;
-  z-index: 40;
-  min-width: 190px;
-  max-height: calc(100vh - 16px);
-  max-height: calc(100dvh - 16px);
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  background: #1d2a3f;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 10px;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
-  padding: 6px;
-  gap: 2px;
-}
-
-.toolbarMoreMenu button {
-  border: none;
-  text-align: left;
-  border-radius: 6px;
-  padding: 8px 10px;
-}
-
-.toolbarMoreMenu button:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.toolbarMoreMenuDivider {
-  height: 1px;
-  margin: 2px 4px;
-  background: rgba(255, 255, 255, 0.16);
+.collectionDeleteBtn {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-right-radius: var(--button-corner-radius);
+  border-bottom-right-radius: var(--button-corner-radius);
 }
 
 .panel {
@@ -322,33 +271,6 @@ button:disabled {
   top: 10px;
   left: 10px;
   z-index: 3;
-}
-
-.straightCutCancel {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 3;
-  min-height: 34px;
-  padding: 6px 12px;
-  border-radius: 8px;
-  border-color: rgba(255, 209, 102, 0.85);
-  background: rgba(10, 18, 32, 0.82);
-  color: #ffe2a3;
-  backdrop-filter: blur(2px);
-}
-
-.straightCutCancel:hover,
-.straightCutCancel:focus-visible {
-  background: rgba(255, 209, 102, 0.18);
-  border-color: rgba(255, 209, 102, 1);
-}
-
-@media (pointer: coarse) {
-  .straightCutCancel {
-    min-height: 44px;
-    padding: 8px 16px;
-  }
 }
 
 .verticalToolRailButton {
@@ -459,7 +381,7 @@ button:disabled {
 }
 
 @media (hover: none) {
-  .verticalToolRailButton:hover:not(.is-touch-tooltip-open) .verticalToolRailTooltip {
+  .verticalToolRailButton:hover .verticalToolRailTooltip {
     opacity: 0;
     visibility: hidden;
   }
@@ -497,10 +419,6 @@ button:disabled {
   align-items: center;
   gap: 0;
   flex-wrap: wrap;
-  /* Grows to fill the space left by `.panelZoomControls` so overflow
-     detection measures real available width, not just its own content. */
-  flex: 1 1 auto;
-  min-width: 0;
 }
 
 .panelActions > button + button {
@@ -542,106 +460,9 @@ button:disabled {
   display: none;
 }
 
-.printSheet--capture {
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
-  overflow: hidden;
-  background: #ffffff;
-}
-
-.printSheetSvg {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-}
-
-.printCutLine {
-  stroke: #808080;
-  stroke-width: 0.25;
-}
-
-.printFoldLine {
-  stroke: #808080;
-  stroke-width: 0.25;
-  stroke-dasharray: 3 2;
-}
-
-.printFoldLineDotted {
-  stroke: #808080;
-  stroke-width: 0.25;
-  stroke-dasharray: 0.75 1.5;
-  stroke-linecap: round;
-}
-
-.printInstructions {
-  margin: 0;
-  padding-left: 5mm;
-  color: #000000;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 3.5mm;
-  line-height: 1.5;
-}
-
-.printBottom {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 6mm;
-  margin: 5mm 10mm 0;
-}
-
-.printBottom .printInstructions {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.printPreview {
-  flex: 0 0 auto;
-  width: 45mm;
-  text-align: center;
-}
-
-.printPreviewLabel {
-  margin: 0 0 4mm;
-  color: #000000;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 3mm;
-  font-style: italic;
-}
-
-.printPreviewSvg svg {
-  display: block;
-  width: 100%;
-  height: 42mm;
-}
-
 .printFooter {
-  margin: 4mm 10mm 0;
-  color: #000000;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 2.5mm;
-  line-height: 1.2;
-  text-align: center;
-}
-
-.printFooter a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.printPreviewSvg svg .printPreviewBody {
-  fill: none !important;
-  stroke: none !important;
-}
-
-/* Instruction previews always use thin black outlines, independent of the
-   editor's configured preview appearance. */
-.printPreviewSvg svg .printPreviewOutline {
-  fill: none !important;
-  stroke: #000000 !important;
-  stroke-width: 0.5 !important;
+  position: relative;
+  top: -5mm;
 }
 
 @page snowflake-letter {
@@ -673,18 +494,19 @@ button:disabled {
 
   .printSheet--letter {
     page: snowflake-letter;
+    width: 8.5in;
+    height: 11in;
   }
 
   .printSheet--a4 {
     page: snowflake-a4;
+    width: 210mm;
+    height: 297mm;
   }
 }
 
 .helpModal {
   width: min(760px, calc(100vw - 28px));
-  max-height: calc(100vh - 28px);
-  max-height: calc(100dvh - 28px);
-  overflow: auto;
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 16px;
   padding: 0;
@@ -699,7 +521,6 @@ button:disabled {
 }
 
 .helpModalContent {
-  min-width: 0;
   margin: 0;
   padding: 20px;
 }
@@ -712,10 +533,8 @@ button:disabled {
 }
 
 .helpModalHeader h2 {
-  min-width: 0;
   margin: 0;
   font-size: 1.15rem;
-  overflow-wrap: anywhere;
 }
 
 .helpCloseButton {
@@ -730,7 +549,7 @@ button:disabled {
 
 .helpGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: 1fr 1fr;
   gap: 18px;
 }
 
@@ -755,23 +574,6 @@ button:disabled {
 
 .helpGrid li {
   line-height: 1.45;
-}
-
-.helpFooter {
-  margin: 18px 0 0;
-}
-
-.helpFooter a {
-  color: #cde8ff;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  text-decoration-skip-ink: auto;
-}
-
-.helpFooter a:hover,
-.helpFooter a:focus-visible {
-  color: #ffffff;
 }
 
 .optionsGrid {
@@ -870,15 +672,6 @@ button:disabled {
   width: 100%;
 }
 
-.optionsCheckbox {
-  justify-self: start;
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  accent-color: #7ad5ff;
-  cursor: pointer;
-}
-
 .optionsColorInput:disabled,
 .optionsRangeInput:disabled,
 .optionsModeSlider:disabled {
@@ -972,16 +765,7 @@ button:disabled {
   }
 
   .helpGrid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .verticalToolRailTooltip {
-    max-width: calc(100vw - 80px);
-  }
-
-  .verticalToolRailTooltipLabel,
-  .verticalToolRailTooltipHint {
-    white-space: normal;
+    grid-template-columns: 1fr;
   }
 
   .optionsGrid {
