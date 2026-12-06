@@ -27,6 +27,17 @@ and the in-progress editor are stored in the browser's local storage.
 
 ## User workflow
 
+### First visit
+
+The quick demo opens by itself the first time you visit Studio in a browser.
+Step through it with **Next** to see a freehand stroke cross the folded paper,
+unfold the result, and see the full printable sheet. The three steps use a
+separate six-sided example: printing is optional, and your design, undo history,
+and collection stay untouched. Close it with **Get started**, the x button, or
+Escape, then choose **Print instructions** on the main page if you want a copy.
+It will not reopen on later visits, but **Quick demo** beside **How to use**
+replays it at any time.
+
 ### Draw and preview
 
 The **Edit** panel shows the folded paper. The **Preview** panel shows the

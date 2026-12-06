@@ -1,3 +1,5 @@
+export const CSS_PIXELS_PER_MM = 96 / 25.4;
+
 export const PRINT_CONFIG = {
   supportedSideCount: 6,
   trisectAngleDeg: 15,

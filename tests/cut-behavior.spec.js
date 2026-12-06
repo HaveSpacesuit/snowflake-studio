@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 const appUrl = "/index.html";
 
-test("prints a blank page in the selected paper size", async ({ page }) => {
+test("prints Studio cutting instructions in the selected paper size", async ({ page }) => {
   await page.goto(appUrl);
   await page.evaluate(() => {
     window.__printCalls = 0;
@@ -10,6 +10,7 @@ test("prints a blank page in the selected paper size", async ({ page }) => {
   });
 
   await expect(page.locator(".printSheet--letter")).toHaveCount(1);
+  await expect(page.locator(".printSheet .printInstructions li")).toHaveCount(6);
   await expect(page.locator("#printBtn")).toBeEnabled();
   await page.locator("#printBtn").click();
   await expect.poll(() => page.evaluate(() => window.__printCalls)).toBe(1);
@@ -24,6 +25,145 @@ test("prints a blank page in the selected paper size", async ({ page }) => {
   await page.locator("#optionsSideCountInput").fill("7");
   await page.locator("#optionsSaveBtn").click();
   await expect(page.locator("#printBtn")).toBeDisabled();
+});
+
+test("the quick demo shows its printable example without replacing the Studio freehand design", async ({ page }) => {
+  await page.goto(appUrl);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  const status = await drawPath(page, [
+    { x: 220, y: 98 }, { x: 240, y: 150 }, { x: 285, y: 260 }, { x: 320, y: 185 }, { x: 300, y: 98 }
+  ]);
+  expect(statusIsAccepted(status)).toBe(true);
+  const livePath = await page.locator('#unfoldedCanvas [data-role="snowflake-shape"]').getAttribute("d");
+  const savedWork = () => page.evaluate(() => [
+    localStorage.getItem("snowflakeStudio.active.v1"),
+    localStorage.getItem("snowflakeStudio.collection.v1")
+  ]);
+  const before = await savedWork();
+  await page.evaluate(() => {
+    window.printedPaths = [];
+    window.print = () => window.printedPaths.push(document.querySelector(".printSheet .printPreviewBody").getAttribute("d"));
+  });
+
+  const launcher = page.getByRole("button", { name: "Quick demo" });
+  await launcher.click();
+  const demo = page.getByRole("dialog", { name: "Make a paper snowflake" });
+  const wedge = demo.locator("figure > svg path");
+  const uncut = await wedge.getAttribute("d");
+  await expect(demo.getByRole("button", { name: "Back" })).toHaveCount(0);
+  await demo.getByRole("button", { name: "Next" }).click();
+  await expect(demo.getByRole("button", { name: "Back" })).toHaveCount(0);
+  await expect(wedge).not.toHaveAttribute("d", uncut);
+  const examplePath = await demo.locator(".printPreviewBody").getAttribute("d");
+  expect(examplePath).not.toBe(livePath);
+  await demo.getByRole("button", { name: "Next" }).click();
+  await expect(demo.getByRole("button", { name: "Next" })).toHaveCount(0);
+  await expect(demo.getByRole("button", { name: "Back" })).toHaveCount(0);
+  await expect(demo.getByRole("button", { name: "Print instructions" })).toHaveCount(0);
+  const getStarted = demo.getByRole("button", { name: "Get started" });
+  await expect(getStarted).toBeFocused();
+  const pagePreview = demo.getByRole("img", { name: /printable sheet/i });
+  await expect(pagePreview.locator(".printFoldLine").first()).toBeVisible();
+  await expect(pagePreview.locator(".printInstructions li")).toHaveCount(6);
+  await expect(pagePreview.locator(".printPreviewBody")).toHaveAttribute("d", examplePath);
+  const cutPaths = (sheet) => sheet.locator("path.printWedgeCutLine").evaluateAll(paths => paths.map(path => path.getAttribute("d")));
+  expect(await cutPaths(pagePreview)).toEqual(await cutPaths(page.locator("[data-print-sheet]")));
+  expect(await page.evaluate(() => window.printedPaths)).toEqual([]);
+  await page.emulateMedia({ media: "print" });
+  await expect(demo).toBeHidden();
+  await expect(page.locator(".printSheet .printInstructions")).toBeVisible();
+  await expect(page.locator(".printSheet path.printWedgeCutLine").first()).toBeVisible();
+  await page.emulateMedia({ media: "screen" });
+
+  await getStarted.click();
+  await expect(demo).toBeHidden();
+  await expect(launcher).toBeFocused();
+  await expect(page.locator("#undoBtn")).toBeEnabled();
+  expect(await savedWork()).toEqual(before);
+  await page.getByRole("button", { name: "Print instructions" }).click();
+  expect(await page.evaluate(() => window.printedPaths)).toEqual([livePath]);
+});
+
+test("the quick demo fits the whole selected A4 page on a narrow screen", async ({ page }) => {
+  await page.goto(appUrl);
+  await page.locator("#optionsBtn").click();
+  await page.locator("#printPaperSize").selectOption("a4");
+  await page.locator("#optionsSaveBtn").click();
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.getByRole("button", { name: "Quick demo" }).click();
+  const demo = page.getByRole("dialog", { name: "Make a paper snowflake" });
+  const next = demo.getByRole("button", { name: "Next" });
+  await next.click();
+  await next.click();
+  const sheet = demo.getByRole("img", { name: /printable sheet/i });
+  await expect(sheet).toBeInViewport({ ratio: 1 });
+  const box = await sheet.boundingBox();
+  expect(box.width / box.height).toBeCloseTo(210 / 297);
+  const footer = await sheet.locator(".printFooter").boundingBox();
+  expect(footer.y).toBeGreaterThan(box.y + box.width);
+  expect(footer.y + footer.height).toBeLessThanOrEqual(box.y + box.height);
+});
+
+test.describe("first visit", () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  test("the quick demo opens by itself once, then closes with x or Escape, on a narrow screen", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(appUrl);
+    const demo = page.getByRole("dialog", { name: "Make a paper snowflake" });
+    await expect(demo).toBeVisible();
+    await expect(demo.getByRole("button", { name: /skip/i })).toHaveCount(0);
+    await expect(demo.getByText("Step 1 of 3")).toBeVisible();
+    await expect(demo.locator("polyline")).toHaveCSS("animation-name", "none");
+    const close = demo.getByRole("button", { name: "Close demo" });
+    const closeBox = await close.boundingBox();
+    const demoBox = await demo.boundingBox();
+    expect(closeBox.y - demoBox.y).toBeLessThan(40);
+    expect(demoBox.x + demoBox.width - (closeBox.x + closeBox.width)).toBeLessThan(40);
+
+    await expect(demo.getByRole("button", { name: "Next" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(demo.getByText("Step 2 of 3")).toBeVisible();
+    await expect(demo.getByRole("button", { name: "Back" })).toHaveCount(0);
+    await close.click();
+    await expect(demo).toBeHidden();
+    await expect(page.getByRole("button", { name: "Quick demo" })).toBeFocused();
+
+    await page.reload();
+    await expect(page.locator("#undoBtn")).toBeDisabled();
+    await expect(demo).toBeHidden();
+    await page.getByRole("button", { name: "Quick demo" }).click();
+    await expect(demo.getByText("Step 1 of 3")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(demo).toBeHidden();
+    await expect(page.getByRole("button", { name: "Quick demo" })).toBeFocused();
+    await expect(page.locator("#undoBtn")).toBeDisabled();
+  });
+});
+
+test.describe("visitor with only the legacy demo flag", () => {
+  test.use({
+    storageState: {
+      cookies: [],
+      origins: [{
+        origin: "http://localhost:5173",
+        localStorage: [{ name: "snowflakeStudio.quickDemoSeen.v1", value: "1" }]
+      }]
+    }
+  });
+
+  test("the quick demo still opens by itself and is then remembered", async ({ page }) => {
+    await page.goto(appUrl);
+    const demo = page.getByRole("dialog", { name: "Make a paper snowflake" });
+    await expect(demo).toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem("snowflakeStudio.quickDemoSeen.v2"))).toBe("1");
+    await page.keyboard.press("Escape");
+    await expect(demo).toBeHidden();
+    await page.reload();
+    await expect(page.locator("#undoBtn")).toBeDisabled();
+    await expect(demo).toBeHidden();
+  });
 });
 
 function statusIsAccepted(statusText) {

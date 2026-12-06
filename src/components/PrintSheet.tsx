@@ -3,17 +3,45 @@ import { APEX, FOLD_BASE } from "../constants.ts";
 import { createPrintWedgeTransform, isUncutFoldEdge } from "../geometry/printMapping.ts";
 import { getOuterBaseForSideCount } from "../geometry/paper.ts";
 import { pointsToPath } from "../geometry/polygon.ts";
-import { PRINT_CONFIG, type PrintPaperSize } from "../print/config.ts";
+import { CSS_PIXELS_PER_MM, PRINT_CONFIG, type PrintPaperSize } from "../print/config.ts";
 
 type PrintSheetProps = {
   paperSize: PrintPaperSize;
   paperGeom: number[][][][] | null;
   previewSvg: string;
   sideCount: number;
-  sheetRef: Ref<HTMLDivElement>;
 };
 
-export default function PrintSheet({ paperSize, paperGeom, previewSvg, sideCount, sheetRef }: PrintSheetProps) {
+export default function PrintSheet({ sheetRef, ...props }: PrintSheetProps & { sheetRef: Ref<HTMLDivElement> }) {
+  const paper = PRINT_CONFIG.paperSizes[props.paperSize];
+  return (
+    <div
+      ref={sheetRef}
+      className={`printSheet printSheet--${props.paperSize}`}
+      data-print-sheet
+      style={{ width: `${paper.widthMm}mm`, height: `${paper.heightMm}mm` }}
+      aria-hidden="true"
+    >
+      <PrintSheetContent {...props} />
+    </div>
+  );
+}
+
+export function PrintSheetPreview(props: PrintSheetProps) {
+  const paper = PRINT_CONFIG.paperSizes[props.paperSize];
+  // Lay out the HTML at print size; the SVG scales the entire page as one image.
+  return (
+    <svg className="printSheetPreview" role="img"
+      aria-label="Printable sheet with fold lines, cut lines, six instructions, and the finished snowflake"
+      viewBox={`0 0 ${paper.widthMm * CSS_PIXELS_PER_MM} ${paper.heightMm * CSS_PIXELS_PER_MM}`}>
+      <foreignObject width="100%" height="100%">
+        <div inert><PrintSheetContent {...props} /></div>
+      </foreignObject>
+    </svg>
+  );
+}
+
+function PrintSheetContent({ paperSize, paperGeom, previewSvg, sideCount }: PrintSheetProps) {
   const paper = PRINT_CONFIG.paperSizes[paperSize];
   const squareSize = paper.widthMm;
   const half = squareSize / 2;
@@ -44,13 +72,7 @@ export default function PrintSheet({ paperSize, paperGeom, previewSvg, sideCount
   const chopEnd = transform([outerBase.x, outerBase.y]);
 
   return (
-    <div
-      ref={sheetRef}
-      className={`printSheet printSheet--${paperSize}`}
-      data-print-sheet
-      style={{ width: `${paper.widthMm}mm`, height: `${paper.heightMm}mm` }}
-      aria-hidden="true"
-    >
+    <>
       <svg className="printSheetSvg" viewBox={`0 0 ${squareSize} ${squareSize}`} preserveAspectRatio="none">
         <line
           className="printCutLine"
@@ -123,6 +145,6 @@ export default function PrintSheet({ paperSize, paperGeom, previewSvg, sideCount
           https://havespacesuit.github.io/snowflake-studio
         </a>
       </p>
-    </div>
+    </>
   );
 }

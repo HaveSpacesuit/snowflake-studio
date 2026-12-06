@@ -1,6 +1,4 @@
-import { PRINT_CONFIG, type PrintPaperSize } from "./config.ts";
-
-const CSS_PIXELS_PER_MM = 96 / 25.4;
+import { CSS_PIXELS_PER_MM, PRINT_CONFIG, type PrintPaperSize } from "./config.ts";
 
 function makeInstructionsFilename() {
   const now = new Date();

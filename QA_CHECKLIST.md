@@ -51,6 +51,17 @@ Record the browser/OS, viewport, test data, and result for every failed item.
 
 ## 3. Help dialog
 
+- [ ] Open Studio in a private window (or after clearing site data). Verify
+  the quick demo opens by itself, then close it and reload: it should not
+  reopen, but **Quick demo** still opens it.
+- [ ] Step through with **Next**, watching the freehand stroke
+  and comparing the folded paper to the unfolded preview. On the last step,
+  compare the whole instruction sheet with **Print instructions**: both
+  should show the same paper size, fold and cut lines, directions, and snowflake.
+- [ ] Confirm the last step has no **Print instructions** button. Close the demo
+  with **Get started**, the x button, and Escape. Verify the
+  active design and undo history are unchanged and that Studio's **Print
+  instructions** now prints that design.
 - [ ] Open **How to use** from Studio.
 - [ ] Verify the dialog title, desktop controls, touch controls, valid-cut
   guidance, preview/appearance guidance, and save/share/print guidance are

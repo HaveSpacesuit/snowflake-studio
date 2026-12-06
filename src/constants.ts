@@ -58,6 +58,8 @@ export const BG_FLAKE_MAX_SIZE = 58;
 // ---------------------------------------------------------------------------
 export const COLLECTION_STORAGE_KEY = "snowflakeStudio.collection.v1";
 export const ACTIVE_STUDIO_STORAGE_KEY = "snowflakeStudio.active.v1";
+// v1 was written by a build that never opened the demo, so it is ignored.
+export const QUICK_DEMO_SEEN_KEY = "snowflakeStudio.quickDemoSeen.v2";
 export const STORAGE_SCHEMA_VERSION = 1;
 export const COLLECTION_MAX_ITEMS = 120;
 

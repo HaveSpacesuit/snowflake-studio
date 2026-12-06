@@ -20,7 +20,7 @@ export default function PreviewPanel({ hostRef, canSave, canPrint, onSave, onExp
             disabled={!canPrint}
             title={canPrint ? "Print snowflake instructions" : "Printing instructions is available for six-sided snowflakes only."}
           >
-            Print
+            Print instructions
           </button>
           <button id="optionsBtn" type="button" aria-haspopup="dialog" onClick={onOptions}>Options</button>
         </span>
