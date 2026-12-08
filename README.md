@@ -16,14 +16,14 @@ and the in-progress editor are stored in the browser's local storage.
   `Command+Z`/`Command+Shift+Z` on macOS.
 - Preview representation options (outline, body, or both), body/outline
   colors, outline thickness, and four- through ten-sided snowflakes.
-- An **Expand to fill paper** option, on by default, that grows a design back
-  out to the paper's outer edge after cuts trim it away, so a printed and
-  unfolded snowflake uses as much of the paper as possible.
+- Automatic expansion back to the paper's outer edge by default after cuts
+  trim it away, so a printed and unfolded snowflake uses as much of the
+  paper as possible.
 - A local Collection page for reopening, deleting, sharing, importing, and
   printing saved designs, pre-filled with a few starter snowflakes on a first
   visit for inspiration.
-- Printable cutting instructions for six-sided snowflakes, either through the
-  browser print dialog or as a PDF download.
+- Printable cutting instructions for six-sided snowflakes through the browser
+  print dialog, with the option to save as PDF if the print dialog supports it.
 
 ## User workflow
 
@@ -32,9 +32,9 @@ and the in-progress editor are stored in the browser's local storage.
 The quick demo opens by itself the first time you visit Studio in a browser.
 Step through it with **Next** to see a freehand stroke cross the folded paper,
 unfold the result, and see the full printable sheet. The three steps use a
-separate six-sided example: printing is optional, and your design, undo history,
-and collection stay untouched. Close it with **Get started**, the x button, or
-Escape, then choose **Print instructions** on the main page if you want a copy.
+separate six-sided example and leave your design, undo history, and collection
+untouched. Close it with **Get started**, the x button, or Escape. To print your
+own six-sided design, choose **Print instructions** in Studio.
 It will not reopen on later visits, but **Quick demo** beside **How to use**
 replays it at any time.
 
@@ -67,14 +67,17 @@ On touch devices, long-press Edit to arm a one-time straight cut. Select
 for zoom.
 
 Wheel or pinch zooms each panel. Desktop middle-click drag pans a zoomed
-panel. **New** clears changed work after confirmation while keeping the current
-options, and **Random cut** generates a valid exploratory cut.
+panel. Use **Reset** next to the zoom badge to reset that view. On narrow
+screens, **Undo** and **Redo** may be under **More**. **New** clears changed
+work after confirmation while keeping the current snowflake options, and
+**Random cut** tries to generate a cut with the selected tool.
 
 Choose **Enter full screen** in the bottom-right corner of Edit for a larger
 drawing surface with just the cutting tools and a live unfolded thumbnail.
 Drag the thumbnail out of the way, tap it to switch sides, or focus it and use
 the arrow keys. Wheel and pinch still zoom the paper. Choose **Exit full screen**
 in the same corner or press `Esc` to return with your edits and zoom intact.
+Undo and redo are available back in the regular editor.
 
 ### Options and printing
 
@@ -85,29 +88,28 @@ new snowflake and discards the current cuts. Options carry over to new
 snowflakes; use **Restore defaults** to reset them explicitly. Print paper size
 can be Letter or A4.
 
-**Expand to fill paper** is on by default. When cuts, whether one or several,
-trim away the outer (top) edge of the folded wedge so that the design no longer
-reaches it, the remaining design is scaled up about the apex (the center of the
-snowflake) until it touches the outer edge again. Proportions are kept, so the
-unfolded snowflake comes out as large as the paper allows. A cut that leaves
-any part of the design on the outer edge does not trigger expansion. The
-growth happens as part of the cut that clears the edge, so Undo reverts both
-together. Turning the option on or off affects the cuts made afterward and
-never rescales the current design. Turn it off in Options to keep trimmed
-designs at their drawn size.
+By default, when cuts trim away the entire outer (top) edge of the folded
+wedge, the remaining design is scaled up about the apex (the center of the
+snowflake) until it touches the outer edge again. The design keeps its
+proportions. If any part of the design still touches the edge, it does not
+expand. Undo reverts both the cut and the expansion together.
 
-Print actions are enabled only for six-sided snowflakes. **Print instructions**
-opens the browser's print dialog, while **Save instructions** downloads the
-same instruction sheet as a PDF.
+Print actions are enabled only for six-sided snowflakes. In Studio,
+**Print instructions** opens the browser's print dialog. Match the paper size
+to the Letter or A4 setting in **Options**. For a saved design, choose
+**Print instructions** in its **More** menu in Collection, which uses a
+Letter-size sheet. To keep a PDF instead of printing, choose **Save as PDF**
+in the print dialog if available.
 
 ### Collection and sharing
 
 **Save to collection** stores a design locally. Collection stores up to 120
-designs, newest first. Each saved design can be loaded into Studio, deleted,
-or exported with **Share**. Share exports a portable `.snowflake.json` file;
-use **Import** on the Collection page to add that file to another browser.
-Loading a collection item replaces in-progress Studio work only after
-confirmation. **Clear all** removes every saved collection item after
+designs, newest first, including imports. Each saved design can be loaded
+into Studio, deleted, or exported with **Share**. Share exports a portable
+`.snowflake.json` file; use **Import** on the Collection page to add that file
+to another browser.
+If work is already in progress, loading a collection item asks before
+replacing it. **Clear all** removes every saved collection item after
 confirmation.
 
 A browser's first visit starts the collection with a set of six-sided starter

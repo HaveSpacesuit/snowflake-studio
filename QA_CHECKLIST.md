@@ -63,9 +63,11 @@ Record the browser/OS, viewport, test data, and result for every failed item.
   active design and undo history are unchanged and that Studio's **Print
   instructions** now prints that design.
 - [ ] Open **How to use** from Studio.
-- [ ] Verify the dialog title, desktop controls, touch controls, valid-cut
-  guidance, preview/appearance guidance, and save/share/print guidance are
-  complete and legible.
+- [ ] Verify the dialog explains replaying **Quick demo**, making valid cuts,
+  full-screen editing, and saving and restoring local designs. Verify it
+  distinguishes Studio printing (Letter or A4) from Collection printing
+  (Letter, in a saved design's **More** menu) and explains saving a PDF from
+  the browser print dialog where supported.
 - [ ] Verify desktop and touch guidance is displayed appropriately for the
   input environment and does not hide relevant instructions.
 - [ ] Close with the **Close** button.
