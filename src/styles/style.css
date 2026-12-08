@@ -273,6 +273,7 @@ button:disabled {
 }
 
 .panel {
+  min-inline-size: 0;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -569,26 +570,33 @@ button:disabled {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .panelActions {
   display: flex;
   align-items: center;
   gap: 0;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+.panelActions > button {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .panelActions > button + button {
   margin-left: -1px;
 }
 
-.panelActions > button:first-child {
+.panelActions > button:nth-child(1 of :not([hidden])) {
   border-top-left-radius: var(--button-corner-radius);
   border-bottom-left-radius: var(--button-corner-radius);
 }
 
-.panelActions > button:last-child {
+.panelActions > button:nth-last-child(1 of :not([hidden])) {
   border-top-right-radius: var(--button-corner-radius);
   border-bottom-right-radius: var(--button-corner-radius);
 }
@@ -601,6 +609,7 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex: 0 0 auto;
 }
 
 .panelZoomControls > button {

@@ -48,7 +48,10 @@ its body and outline settings and a transparent background, independent of
 Preview zoom and animation.
 
 The Preview toolbar lists **Print instructions**, **Save to collection**,
-**Export SVG**, and **Options**, in that order.
+**Export SVG**, and **Options**, in that order. When the row cannot fit, secondary
+actions move into **More** instead of wrapping; they return when space allows.
+At very narrow widths, **Print instructions** also moves into **More** to
+leave room for the zoom controls.
 
 Freehand and straight cuts must cross the folded paper from an edge to an
 edge. Start and finish just outside the paper; a start point close to an edge

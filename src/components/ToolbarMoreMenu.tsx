@@ -9,10 +9,9 @@ import { createPortal } from "react-dom";
  * `overflow: hidden`.
  *
  * Forwards `ref` to the "More" button itself (not a wrapper) so it stays a
- * direct child of `.panelActions`, preserving the joined-button-group CSS
- * selectors (`:first-child`/`:last-child`/`+ button`).
+ * direct child of `.panelActions`, preserving its joined-button-group styling.
  */
-const ToolbarMoreMenu = forwardRef<HTMLButtonElement, any>(function ToolbarMoreMenu({ items }, forwardedRef) {
+const ToolbarMoreMenu = forwardRef<HTMLButtonElement, any>(function ToolbarMoreMenu({ items, hidden = false }, forwardedRef) {
   const [open, setOpen] = useState(false);
   const [menuPosition, setMenuPosition] = useState(null);
   const buttonRef = useRef(null);
@@ -45,8 +44,9 @@ const ToolbarMoreMenu = forwardRef<HTMLButtonElement, any>(function ToolbarMoreM
   };
 
   useLayoutEffect(() => {
-    if (open) updatePosition();
-  }, [open, menuPosition, items]);
+    if (hidden) setOpen(false);
+    else if (open) updatePosition();
+  }, [open, hidden, menuPosition, items]);
 
   useEffect(() => {
     if (!open) return;
@@ -87,6 +87,7 @@ const ToolbarMoreMenu = forwardRef<HTMLButtonElement, any>(function ToolbarMoreM
         type="button"
         ref={buttonRef}
         className="toolbarMoreBtn"
+        hidden={hidden}
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
