@@ -236,13 +236,6 @@ button:disabled {
   justify-content: flex-start;
 }
 
-.collectionDeleteBtn {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-  border-top-right-radius: var(--button-corner-radius);
-  border-bottom-right-radius: var(--button-corner-radius);
-}
-
 .toolbarMoreMenu {
   position: fixed;
   z-index: 40;

@@ -83,7 +83,10 @@ test("Collection More buttons stay in their tile toolbar in a full grid", async 
 test("Collection More menu prioritizes instructions before compact actions", async ({ page }) => {
   await page.setViewportSize({ width: 200, height: 568 });
   await page.goto("/collection.html");
-  await page.getByRole("button", { name: "More", exact: true }).click();
+  const more = page.getByRole("button", { name: "More", exact: true });
+  await expect(more).toHaveCSS("border-top-left-radius", "0px");
+  await expect(more).not.toHaveCSS("border-top-right-radius", "0px");
+  await more.click();
   const menu = page.getByRole("menu");
   await expect(menu.locator('[role="menuitem"], [role="separator"]')).toHaveText([
     "Print instructions", "Save instructions", "", "Share", "Delete"
@@ -92,6 +95,11 @@ test("Collection More menu prioritizes instructions before compact actions", asy
 
   await page.setViewportSize({ width: 390, height: 568 });
   await expect(page.locator(".collectionShareBtn")).toBeVisible();
+  const deleteButton = page.getByRole("button", { name: "Delete", exact: true });
+  await expect(deleteButton).toHaveCSS("border-top-right-radius", "0px");
+  await expect(deleteButton).toHaveCSS("border-bottom-right-radius", "0px");
+  await expect(more).toHaveCSS("border-bottom-left-radius", "0px");
+  await expect(more).not.toHaveCSS("border-bottom-right-radius", "0px");
   await expect(menu.locator('[role="menuitem"], [role="separator"]')).toHaveText([
     "Print instructions", "Save instructions"
   ]);
