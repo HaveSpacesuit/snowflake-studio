@@ -47,6 +47,9 @@ unfolded snowflake and spins until it is clicked or tapped.
 its body and outline settings and a transparent background, independent of
 Preview zoom and animation.
 
+The Preview toolbar lists **Print instructions**, **Save to collection**,
+**Export SVG**, and **Options**, in that order.
+
 Freehand and straight cuts must cross the folded paper from an edge to an
 edge. Start and finish just outside the paper; a start point close to an edge
 is snapped to it. Returning through the same edge is allowed, but an

@@ -9,10 +9,6 @@ export default function PreviewPanel({ hostRef, canSave, canPrint, onSave, onExp
       <div className="panelSvgHost" ref={hostRef} />
       <div className="panelToolbar">
         <span className="panelActions">
-          <button id="saveToCollectionBtn" type="button" onClick={onSave} disabled={!canSave}>
-            Save to collection
-          </button>
-          <button id="exportSvgBtn" type="button" onClick={onExport}>Export SVG</button>
           <button
             id="printBtn"
             type="button"
@@ -22,6 +18,10 @@ export default function PreviewPanel({ hostRef, canSave, canPrint, onSave, onExp
           >
             Print instructions
           </button>
+          <button id="saveToCollectionBtn" type="button" onClick={onSave} disabled={!canSave}>
+            Save to collection
+          </button>
+          <button id="exportSvgBtn" type="button" onClick={onExport}>Export SVG</button>
           <button id="optionsBtn" type="button" aria-haspopup="dialog" onClick={onOptions}>Options</button>
         </span>
         <span className="panelZoomControls">
