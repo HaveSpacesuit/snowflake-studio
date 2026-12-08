@@ -642,14 +642,18 @@ button:disabled {
   aspect-ratio: 1;
 }
 
+/* Keep everything on the sheet pure black: color printers render grays and
+   link blue with faint composite color ink, but pure black with black ink.
+   Lighten lines by thinning them (widths are mm), never by graying them. */
 .printCutLine,
 .printFoldLine,
 .printFoldLineDotted {
   fill: none;
-  stroke: #808080;
-  stroke-width: 0.25;
+  stroke: black;
+  stroke-width: 0.1;
 }
 
+.printCutLine { stroke-width: 0.15; }
 .printFoldLine { stroke-dasharray: 3 2; }
 .printFoldLineDotted { stroke-dasharray: 0.75 1.5; }
 
@@ -693,6 +697,10 @@ button:disabled {
   color: black;
   text-align: center;
   font: 2.5mm/1.2 Arial, sans-serif;
+}
+
+.printFooter a {
+  color: inherit;
 }
 
 @page snowflake-letter {

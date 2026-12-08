@@ -141,16 +141,19 @@ for (const width of [390, 1200]) {
         if (type === "image/png" && this.width > 1500 && this.height > 2000) {
           const pixels = this.getContext("2d").getImageData(0, 0, this.width, this.height).data;
           const ink = { foldsAndCuts: 0, instructions: 0, preview: 0 };
+          let notBlackOrWhite = 0;
           for (let y = 0; y < this.height; y++) {
             for (let x = 0; x < this.width; x++) {
               const offset = (y * this.width + x) * 4;
+              const [red, green, blue] = pixels.subarray(offset, offset + 3);
+              if (red !== green || red !== blue || (red !== 0 && red !== 255)) notBlackOrWhite++;
               if (pixels[offset + 3] > 0 && pixels[offset] < 240) {
                 const region = y < this.width ? "foldsAndCuts" : x < this.width * 0.7 ? "instructions" : "preview";
                 ink[region]++;
               }
             }
           }
-          window.__pdfCapture = { width: this.width, height: this.height, ink };
+          window.__pdfCapture = { width: this.width, height: this.height, ink, notBlackOrWhite };
         }
         return original.call(this, type, ...args);
       };
@@ -170,8 +173,10 @@ for (const width of [390, 1200]) {
     expect(Number(pageSize?.[1])).toBeCloseTo(612, 5);
     expect(Number(pageSize?.[2])).toBeCloseTo(792, 5);
     const capture = await page.evaluate(() => window.__pdfCapture);
-    expect(capture.width).toBe(1632);
-    expect(capture.height).toBe(2112);
+    expect(capture.width).toBe(2448);
+    expect(capture.height).toBe(3168);
+    // Grays from anti-aliasing would print faintly in color ink.
+    expect(capture.notBlackOrWhite).toBe(0);
     expect(capture.ink.foldsAndCuts).toBeGreaterThan(1000);
     expect(capture.ink.instructions).toBeGreaterThan(1000);
     expect(capture.ink.preview).toBeGreaterThan(300);

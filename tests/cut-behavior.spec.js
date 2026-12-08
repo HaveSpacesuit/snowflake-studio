@@ -28,6 +28,24 @@ test("prints Studio cutting instructions in the selected paper size", async ({ p
   await expect(page.locator("#printBtn")).toBeDisabled();
 });
 
+test("prints every line and label in pure black so color printers use black ink", async ({ page }) => {
+  await page.goto(appUrl);
+  await page.emulateMedia({ media: "print" });
+  const colors = await page.locator("[data-print-sheet]").evaluate(sheet => {
+    const seen = new Set();
+    for (const el of sheet.querySelectorAll("*")) {
+      const style = getComputedStyle(el);
+      if (el instanceof SVGGeometryElement) {
+        for (const paint of [style.stroke, style.fill]) if (paint !== "none") seen.add(paint);
+      } else if ([...el.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim())) {
+        seen.add(style.color);
+      }
+    }
+    return [...seen];
+  });
+  expect(colors).toEqual(["rgb(0, 0, 0)"]);
+});
+
 test("the quick demo shows its printable example without replacing the Studio freehand design", async ({ page }) => {
   await page.goto(appUrl);
   await expect(page.getByRole("dialog")).toHaveCount(0);

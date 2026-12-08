@@ -111,7 +111,9 @@ to the Letter or A4 setting in **Options**. For a saved design, choose
 Letter-size sheet. **Save instructions** in that same menu downloads a
 Letter-size PDF directly, without opening the print dialog or changing the
 active Studio design. Alternatively, choose **Save as PDF** in the print dialog
-if available.
+if available. The sheet uses only pure black, with thin lines rather than gray
+ones, and **Save instructions** snaps its PDF to pure black and white. Color
+printers then use black ink, which prints sharper than color-ink gray.
 
 ### Collection and sharing
 
