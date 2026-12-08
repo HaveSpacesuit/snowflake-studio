@@ -5,6 +5,7 @@ import svgArc from "@stratakit/icons/arc.svg";
 import svgAutomagic from "@stratakit/icons/automagic.svg";
 import svgMeasureRadius from "@stratakit/icons/measure-radius.svg";
 import VerticalToolRail from "./VerticalToolRail.tsx";
+import EditWorkspace from "./EditWorkspace.tsx";
 import ToolbarMoreMenu from "./ToolbarMoreMenu.tsx";
 import { useToolbarOverflow } from "../hooks/useToolbarOverflow.ts";
 
@@ -14,7 +15,7 @@ import { useToolbarOverflow } from "../hooks/useToolbarOverflow.ts";
  * multi-segment straight cut is pending it also shows a "Cancel cut" button
  * over the canvas.
  */
-export default function EditPanel({ hostRef, activeTool, circleResizeMode, straightCutPending, canUndo, canRedo, onSelectTool, onToggleCircleResize, onCancelStraightCut, onNew, onUndo, onRedo, onRandomCut }) {
+export default function EditPanel({ hostRef, previewSvg, activeTool, circleResizeMode, straightCutPending, canUndo, canRedo, onSelectTool, onToggleCircleResize, onCancelStraightCut, onNew, onUndo, onRedo, onRandomCut }) {
   const tools = [
     {
       id: "freehand",
@@ -73,7 +74,7 @@ export default function EditPanel({ hostRef, activeTool, circleResizeMode, strai
   return (
     <div className="panel">
       <h2 className="panelHeader"><span className="panelTitle">Edit</span></h2>
-      <div className="editCanvasShell">
+      <EditWorkspace previewSvg={previewSvg}>
         <VerticalToolRail tools={tools} className="editToolsRail" ariaLabel="Edit tools" />
         <div className="panelSvgHost" ref={hostRef} />
         {straightCutPending && (
@@ -85,7 +86,7 @@ export default function EditPanel({ hostRef, activeTool, circleResizeMode, strai
             Cancel cut
           </button>
         )}
-      </div>
+      </EditWorkspace>
       <div className="panelToolbar">
         <span className="panelActions" ref={actionsRef}>
           <button id="resetBtn" ref={newBtnRef} type="button" onClick={onNew}>New</button>

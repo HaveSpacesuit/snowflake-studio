@@ -70,6 +70,12 @@ Wheel or pinch zooms each panel. Desktop middle-click drag pans a zoomed
 panel. **New** clears changed work after confirmation while keeping the current
 options, and **Random cut** generates a valid exploratory cut.
 
+Choose **Enter full screen** in the bottom-right corner of Edit for a larger
+drawing surface with just the cutting tools and a live unfolded thumbnail.
+Drag the thumbnail out of the way, tap it to switch sides, or focus it and use
+the arrow keys. Wheel and pinch still zoom the paper. Choose **Exit full screen**
+in the same corner or press `Esc` to return with your edits and zoom intact.
+
 ### Options and printing
 
 **Options** applies appearance changes live while the dialog is open. Cancel

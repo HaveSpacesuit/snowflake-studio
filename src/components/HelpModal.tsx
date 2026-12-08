@@ -34,7 +34,9 @@ export default function HelpModal({ open, onClose }) {
           Snowflake Studio simulates cutting a folded triangular wedge of paper. Draw cuts in the
           <strong> Edit</strong> panel and watch the fully unfolded design update in the
           <strong> Preview</strong> panel. Work is kept in this browser, so you can experiment
-          freely without creating an account.
+          freely without creating an account. Use the <strong>full screen</strong> icon in the bottom-right
+          corner of Edit for more drawing room. Drag the small unfolded preview out of the way, or tap
+          it to switch sides. Pinch or use the wheel to zoom, and use the bottom-right icon to return.
         </p>
 
         <div className="helpGrid">

@@ -72,6 +72,7 @@ export default function App() {
         <section className="views">
           <EditPanel
             hostRef={foldedHostRef}
+            previewSvg={printTarget?.previewSvg ?? ""}
             activeTool={activeTool}
             circleResizeMode={circleResizeMode}
             straightCutPending={straightCutPending}

@@ -259,11 +259,9 @@ export function createStudioEngine(config) {
   }
 
   function getSvgPoint(evt, svg, view = null) {
-    const rect = svg.getBoundingClientRect();
-    const sx = DISPLAY_WIDTH / rect.width;
-    const sy = DISPLAY_HEIGHT / rect.height;
-    const localX = (evt.clientX - rect.left) * sx;
-    const localY = (evt.clientY - rect.top) * sy;
+    // The square viewBox is letterboxed in a portrait or landscape full-screen editor.
+    const { x: localX, y: localY } = new DOMPoint(evt.clientX, evt.clientY)
+      .matrixTransform(svg.getScreenCTM().inverse());
     if (!view) return { x: localX, y: localY };
     let point = {
       x: (localX - view.offsetX) / view.scale,
@@ -1292,6 +1290,7 @@ export function createStudioEngine(config) {
   }
 
   function handleHistoryShortcut(evt) {
+    if (foldedSvg.closest("dialog[open]")) return;
     const target = evt.target;
     if (
       target instanceof HTMLElement &&
@@ -1808,13 +1807,13 @@ export function createStudioEngine(config) {
       }
 
       if (state.activeTool === TOOL_CIRCLE && !state.drawing) {
-        const canvasPt = getSvgPoint(evt, foldedSvg);
         const pt = getSvgPoint(evt, foldedSvg, state.foldedView);
         if (state.touchDrawStartPoint && dist(state.touchDrawStartPoint, pt) > TOUCH_DRAG_TOL) {
           state.touchDrawMoved = true;
         }
 
-        if (canvasPt.x < 0 || canvasPt.x > DISPLAY_WIDTH || canvasPt.y < 0 || canvasPt.y > DISPLAY_HEIGHT) {
+        const bounds = foldedSvg.getBoundingClientRect();
+        if (evt.clientX < bounds.left || evt.clientX > bounds.right || evt.clientY < bounds.top || evt.clientY > bounds.bottom) {
           clearCirclePreview();
           setStatus("Ready");
           render();
