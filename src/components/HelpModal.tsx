@@ -90,7 +90,7 @@ export default function HelpModal({ open, onClose }) {
               <li><strong>Collection</strong> starts with example snowflakes. Choose <strong>Edit</strong> to open a saved design in Studio; you'll be asked before replacing work in progress. Use <strong>Delete</strong> on a tile or <strong>Clear all</strong> to remove saved designs.</li>
               <li><strong>Share</strong> downloads a <code>.snowflake.json</code> file you can bring into another browser or device using <strong>Import</strong> in Collection. Saves and imports go to the front; the collection keeps the newest <strong>120 designs</strong>.</li>
               <li>For a <strong>six-sided</strong> design, choose <strong>Print instructions</strong> in Studio to print the sheet of fold lines, cut lines, and directions. Set Letter or A4 under <strong>Options</strong> and match it in the browser's print dialog.</li>
-              <li>For a saved six-sided design, choose <strong>Print instructions</strong> in its <strong>More</strong> menu in Collection. Collection uses a Letter-size sheet. To keep a PDF instead of printing, choose <strong>Save as PDF</strong> in the print dialog if available.</li>
+              <li>For a saved six-sided design, choose <strong>Print instructions</strong> in its <strong>More</strong> menu in Collection. Collection uses a Letter-size sheet. Choose <strong>Save instructions</strong> in the same menu to download a PDF directly, or <strong>Save as PDF</strong> in the print dialog if available.</li>
             </ul>
           </section>
         </div>

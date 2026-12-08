@@ -108,8 +108,10 @@ Print actions are enabled only for six-sided snowflakes. In Studio,
 **Print instructions** opens the browser's print dialog. Match the paper size
 to the Letter or A4 setting in **Options**. For a saved design, choose
 **Print instructions** in its **More** menu in Collection, which uses a
-Letter-size sheet. To keep a PDF instead of printing, choose **Save as PDF**
-in the print dialog if available.
+Letter-size sheet. **Save instructions** in that same menu downloads a
+Letter-size PDF directly, without opening the print dialog or changing the
+active Studio design. Alternatively, choose **Save as PDF** in the print dialog
+if available.
 
 ### Collection and sharing
 
