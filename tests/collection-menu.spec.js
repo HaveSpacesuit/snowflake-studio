@@ -33,6 +33,12 @@ for (const width of [320, 390, 768, 1200]) {
 
     await moreButton.click();
     await expectMenuWithinViewport(page);
+    const trigger = await moreButton.boundingBox();
+    const menu = await page.getByRole("menu").boundingBox();
+    expect(Math.min(
+      Math.abs(menu.y - (trigger.y + trigger.height)),
+      Math.abs(trigger.y - (menu.y + menu.height))
+    )).toBeLessThanOrEqual(5);
     await page.keyboard.press("Escape");
     await expect(page.getByRole("menu")).toHaveCount(0);
     await expect(moreButton).toHaveAttribute("aria-expanded", "false");
@@ -45,7 +51,33 @@ for (const width of [320, 390, 768, 1200]) {
     await expect(page.getByRole("menu")).toHaveCount(0);
     await expect(moreButton).toBeFocused();
   });
+
 }
+
+test("Collection More buttons stay in their tile toolbar in a full grid", async ({ page }) => {
+  await page.evaluate(() => {
+    const key = "snowflakeStudio.collection.v1";
+    const [item] = JSON.parse(localStorage.getItem(key));
+    localStorage.setItem(key, JSON.stringify(Array.from({ length: 10 }, (_, index) => ({
+      ...item, id: `tile-${index}`
+    }))));
+  });
+  await page.goto("/collection.html");
+  for (const width of [1200, 768, 390, 320, 1200]) {
+    await page.setViewportSize({ width, height: 844 });
+    const tile = page.locator(".collectionTile").first();
+    const more = tile.getByRole("button", { name: "More", exact: true });
+    await expect.poll(() => tile.evaluate((element) => {
+      const actions = element.querySelector(".collectionTileActions").getBoundingClientRect();
+      const edit = element.querySelector(".collectionEditBtn").getBoundingClientRect();
+      const more = element.querySelector(".toolbarMoreBtn").getBoundingClientRect();
+      return edit.top === more.top && more.right <= actions.right - 8;
+    })).toBe(true);
+    await more.click();
+    await expectMenuWithinViewport(page);
+    await page.keyboard.press("Escape");
+  }
+});
 
 test("Collection More menu prioritizes instructions before compact actions", async ({ page }) => {
   await page.setViewportSize({ width: 200, height: 568 });

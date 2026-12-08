@@ -243,6 +243,35 @@ button:disabled {
   border-bottom-right-radius: var(--button-corner-radius);
 }
 
+.toolbarMoreMenu {
+  position: fixed;
+  z-index: 40;
+  min-inline-size: min(190px, calc(100vw - 16px));
+  max-inline-size: calc(100vw - 16px);
+  max-block-size: calc(100dvh - 16px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  background: #1d2a3f;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  padding: 6px;
+  gap: 2px;
+}
+
+.toolbarMoreMenu button {
+  border: none;
+  text-align: start;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.toolbarMoreMenuDivider {
+  margin: 2px 4px;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.16);
+}
+
 .panel {
   background: var(--panel);
   border: 1px solid var(--line);

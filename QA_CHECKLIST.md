@@ -103,6 +103,8 @@ Record the browser/OS, viewport, test data, and result for every failed item.
 - [ ] Run an item from More and verify the menu closes and the action executes.
 - [ ] Close More by clicking outside, pressing Escape, resizing, and scrolling.
 - [ ] Verify a toolbar menu never renders behind a panel or outside the viewport.
+- [ ] With a full Collection grid on desktop and mobile, verify each **More**
+  button stays in its tile's action row and its menu opens beside that button.
 
 ## 5. Freehand cutting
 
