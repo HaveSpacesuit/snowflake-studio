@@ -43,6 +43,10 @@ replays it at any time.
 The **Edit** panel shows the folded paper. The **Preview** panel shows the
 unfolded snowflake and spins until it is clicked or tapped.
 
+**Export SVG** downloads the current unfolded design as `snowflake.svg`, with
+its body and outline settings and a transparent background, independent of
+Preview zoom and animation.
+
 Freehand and straight cuts must cross the folded paper from an edge to an
 edge. Start and finish just outside the paper; a start point close to an edge
 is snapped to it. Returning through the same edge is allowed, but an

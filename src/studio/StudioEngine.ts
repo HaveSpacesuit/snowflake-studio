@@ -30,6 +30,7 @@ import {
   MIN_VIEW_SCALE
 } from "../constants.ts";
 import { clamp, dist, rand } from "../utils/math.ts";
+import { downloadBlob } from "../utils/download.ts";
 import {
   cloneGeom,
   computeGeomCenter,
@@ -821,6 +822,21 @@ export function createStudioEngine(config) {
   function getPrintPreviewSvgString() {
     updateUnfoldedGeom();
     return buildPrintPreviewSvgString(state.unfoldedGeom, state.options, Math.PI / 6);
+  }
+
+  function exportSnowflakeSvg() {
+    try {
+      const svgText = getPrintPreviewSvgString();
+      if (!svgText) {
+        setStatus("Nothing to export yet.");
+        return;
+      }
+      downloadBlob(new Blob([svgText], { type: "image/svg+xml;charset=utf-8" }), "snowflake.svg");
+      setStatus("SVG downloaded.");
+    } catch (error) {
+      console.error("Could not export snowflake SVG", error);
+      setStatus("Could not export SVG. Please try again.");
+    }
   }
 
   function addCurrentSnowflakeToCollection() {
@@ -2125,6 +2141,7 @@ export function createStudioEngine(config) {
     undo: undoLastCut,
     redo: redoLastCut,
     randomCut: applyRandomCut,
+    exportSvg: exportSnowflakeSvg,
     saveToCollection: addCurrentSnowflakeToCollection,
     setOptions: setSnowflakeOptions,
     setActiveTool: (toolId) => setActiveTool(toolId, { announce: true }),

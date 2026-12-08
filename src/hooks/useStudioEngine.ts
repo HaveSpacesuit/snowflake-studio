@@ -8,7 +8,7 @@ import { normalizeSnowflakeOptions } from "../snowflake/options.ts";
  * `engineRef` so toolbar buttons can drive the engine.
  */
 export function useStudioEngine({ foldedHostRef, unfoldedHostRef, backgroundCanvasRef }) {
-  const engineRef = useRef(null);
+  const engineRef = useRef<ReturnType<typeof createStudioEngine> | null>(null);
   const [status, setStatus] = useState("Ready");
   const [history, setHistory] = useState({ canUndo: false, canRedo: false });
   const [activeTool, setActiveTool] = useState("freehand");

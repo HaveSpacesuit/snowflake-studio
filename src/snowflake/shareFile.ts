@@ -8,6 +8,7 @@ import { cloneGeom } from "../geometry/polygon.ts";
 import { buildPreviewSvgFromPaperGeom } from "../print/previewSvg.ts";
 import { normalizeSnowflakeOptions } from "./options.ts";
 import { normalizeStoredGeom } from "./storage.ts";
+import { downloadBlob } from "../utils/download.ts";
 
 function makeShareFilename() {
   const now = new Date();
@@ -35,17 +36,7 @@ export function buildSnowflakeShareFileText(item) {
 export function downloadSnowflakeShareFile(item) {
   const text = buildSnowflakeShareFileText(item);
   const blob = new Blob([text], { type: "application/json;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  try {
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = makeShareFilename();
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-  } finally {
-    URL.revokeObjectURL(url);
-  }
+  downloadBlob(blob, makeShareFilename());
 }
 
 /**

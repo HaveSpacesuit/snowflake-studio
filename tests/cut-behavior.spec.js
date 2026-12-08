@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 
 const appUrl = "/index.html";
 
@@ -519,11 +520,45 @@ test.describe("snowflake cut validity", () => {
     expect(afterScale).toBeCloseTo(beforeScale, 6);
   });
 
-  test("export svg button triggers download flow", async ({ page }) => {
+  test("export svg downloads the current snowflake as standalone SVG", async ({ page }) => {
     await reset(page);
+    await page.locator("#randomCutBtn").click();
+    const liveShape = page.locator('#unfoldedCanvas [data-role="snowflake-shape"]');
+    const expectedPath = await liveShape.getAttribute("d");
+    const expectedFill = await liveShape.getAttribute("fill");
 
+    const downloadPromise = page.waitForEvent("download");
     await page.locator("#exportSvgBtn").click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe("snowflake.svg");
+    expect(await download.failure()).toBeNull();
+    const svgText = await readFile(await download.path(), "utf8");
+    const exported = await page.evaluate((text) => {
+      const svg = new DOMParser().parseFromString(text, "image/svg+xml");
+      const body = svg.querySelector(".printPreviewBody");
+      return {
+        errors: svg.querySelectorAll("parsererror").length,
+        namespace: svg.documentElement.namespaceURI,
+        viewBox: svg.documentElement.getAttribute("viewBox"),
+        path: body?.getAttribute("d"),
+        fill: body?.getAttribute("fill")
+      };
+    }, svgText);
+    expect(exported.errors).toBe(0);
+    expect(exported.namespace).toBe("http://www.w3.org/2000/svg");
+    expect(exported.viewBox.split(" ").map(Number).every(Number.isFinite)).toBe(true);
+    expect(exported.path).toBe(expectedPath);
+    expect(exported.fill).toBe(expectedFill);
     await expect(page.locator("#status")).toHaveText("SVG downloaded.");
+  });
+
+  test("export svg reports a download failure", async ({ page }) => {
+    await reset(page);
+    await page.evaluate(() => {
+      URL.createObjectURL = () => { throw new Error("Download unavailable"); };
+    });
+    await page.locator("#exportSvgBtn").click();
+    await expect(page.locator("#status")).toHaveText("Could not export SVG. Please try again.");
   });
 
   test("holding shift constrains cut to a straight line", async ({ page }) => {
